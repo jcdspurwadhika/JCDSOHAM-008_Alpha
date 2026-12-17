@@ -73,8 +73,12 @@ Pola pembatalan reservasi dapat berubah seiring waktu akibat dinamika pasar maup
 * Dataset yang dianalisis mencakup periode **1 Juli 2015 – 31 Agustus 2017**. Penambahan rentang data historis diperlukan agar model dapat mempelajari pola musiman (*seasonality*) pembatalan pada bulan-bulan tertentu secara lebih akurat.
 * Evaluasi dan remodeling setiap **3-6 bulan sekali** menggunakan data reservasi terbaru agar prediksi relevan dengan perilaku tamu terkini.
 
+
 #### Link Dashboard:
 https://datastudio.google.com/reporting/d63ebd23-d324-4f18-95cb-3044977c620e/page/p_egzcn6b59dcoba
+
+#### Link Model Deployment:
+https://hotel-booking-demand-predictor.streamlit.app/
 
 
 
