@@ -3,9 +3,9 @@
 - Group: Alpha
 - Dataset: Hotel Booking Demand
 - Members:
-  - Vincent Steven
-  - Rayhan Akmal Hidayat
   - Annisa Andez Aunillah
+  - Rayhan Akmal Hidayat
+  - Vincent Steven
 
 <hr>
 
@@ -21,7 +21,8 @@ Tingginya lonjakan reservasi kamar yang diterima, juga diikuti dengan tantangan 
   
 ### Goal
 Manajemen bermaksud untuk memahami perilaku konsumen, khususnya tamu hotel yang cenderung untuk membatalkan reservasi kamar. Sehingga, perencanaan operasional harian menjadi semakin efektif dan efisien.
-Analytic Approach.\
+
+### Analytic Approach
 Penggunaan algoritma machine learning tepat digunakan dalam hal manajemen ingin memprediksi perilaku konsumen yang cenderung membatalkan reservasi ataupun tidak.
 
 ### Metrics
@@ -49,7 +50,7 @@ Setelah proses *data cleaning* dan validasi (dengan mengecualikan beberapa *reco
 ### Model
 Algoritma model terpilih adalah Extreme Gradient Boost Classifier (XGBoost). \
 Model XGBoost merupakan salah satu algoritma model tree dengan tipe boosting, di mana prediksi yang dihasilkan merupakan hasil dari setiap pohon keputusan (tree) yang terbentuk. Setiap tree belajar dari kesalahan prediksi yang dibuat oleh tree sebelumnya. Walaupun terdapat potensi terjadinya _overfitting_, regularization telah dilakukan pada model terpilih. \
-Model XGBoost yang terpilih terdiri dari 1653 *decision tree* dengan 52 fitur hasil transformasi dari 23 kolom. Pemesanan diprediksi batal jika tamu memiliki probabilitas pembatalan sebesar ≥ 0.661. Threshold ini dipilih berdasarkan total biaya kesalahan terendah sehingga model lebih berhati-hati dalam memprediksi tamu yang akan membatalkan pemesanan kamar.
+Model XGBoost yang terpilih, terdiri dari 1653 *decision tree* dengan 52 fitur hasil transformasi dari 23 kolom. Pemesanan diprediksi batal jika tamu memiliki probabilitas pembatalan ≥ 0.661. Threshold ini dipilih berdasarkan total biaya kesalahan terendah, sehingga model lebih berhati-hati dalam memprediksi tamu yang akan membatalkan pemesanan kamar.
 
 Dari 52 fitur yang digunakan model, berikut 13 fitur dengan pengaruh terbesar terhadap risiko pembatalan berdasarkan plot SHAP. \
 **Fitur yang paling menaikkan risiko pembatalan** adalah `is_domestic`, `dep_type_Non Refund`, `lead_time`, `prev_cancel`, `market_seg_Online TA`, dan `cust_type_Transient`. \
@@ -57,10 +58,10 @@ Dari 52 fitur yang digunakan model, berikut 13 fitur dengan pengaruh terbesar te
 **Fitur yang pengaruhnya paling kecil adalah** `dist_channel_TA/TO`, `booked_agent_9`, `adults`, `meal_BB`, `rsv_room_A`, `market_seg_Direct`, `meal_SC`, `rsv_room_D`, `continent_America`, `rsv_room_F`, `babies`, `meal_FB`, `rsv_room_H`, `rsv_room_L`, `hotel_City Hotel`, dan `hotel_Resort Hotel`.
 
 Dengan metric F-score (beta = 0.5) pada Data Test adalah 83.08%,\
-model terpilih telah memiliki performa yang cukup baik dalam memprediksi kelas True Positive (Canceled) dengan tingkat Precision 90% yang masih dapat diterima.
+model terpilih telah memiliki performa yang cukup baik dalam memprediksi kelas True Positive (Canceled) dengan tingkat Precision 90% yang dapat diterima.
 
 ### Rekomendasi 
-
+* Model dilakukan deployment dalam 2 minggu setelah persetujuan dari Stakeholders. Evaluasi dilakukan setelah 3 bulan, dan diharapkan dapat meningkatkan tingkat okupansi kamar sekitar 5-8%.
 * Tamu hotel yang memiliki probabilitas pembatalan 66.1%, Front Office mengirimkan permintaan konfirmasi _Check-in_ minimal 30 hari sebelum arrival date. Apabila tidak ada konfirmasi _Check-in_ yang  diterima, Front Office mengirimkan kembali konfirmasi pada 1 minggu sebelum arrival date.
 * Informasi dari konfirmasi tersebut, digunakan pihak operasional untuk melakukan perencanaan perekrutan tenaga kerja harian. Diharapkan dengan diterapkan nya model Machine Learning, biaya dapat diturunkan 5-10% per bulan.
 * Tamu yang diprediksi membatalkan dan tidak memberikan konfirmasi check-in, maka kamar tersebut dijual kembali, namun hanya ketika tingkat okupansi kamar berada di bawah 90%.
